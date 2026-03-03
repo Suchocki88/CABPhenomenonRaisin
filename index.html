@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher's Guide: Raisins & Osmosis (Chapter 4)</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #f5f5f5;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      height: 1600px;
+      overflow-y: auto;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      position: relative;
+    }
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 1.5rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header h1 { font-size: 1.8rem; margin-bottom: 0.25rem; }
+    .header .subtitle { font-size: 1rem; opacity: 0.95; }
+    .header .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 0.3rem 0.8rem;
+      border-radius: 15px;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+    }
+    .nav-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+    .nav-buttons a {
+      background: rgba(255,255,255,0.2);
+      color: white;
+      text-decoration: none;
+      padding: 0.3rem 0.7rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      transition: background 0.2s;
+    }
+    .nav-buttons a:hover { background: rgba(255,255,255,0.3); }
+    .content { padding: 2rem; }
+    .section { margin-bottom: 2.5rem; }
+    .section h2 {
+      color: #667eea;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #667eea;
+    }
+    .section h3 {
+      color: #764ba2;
+      font-size: 1.15rem;
+      margin-top: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .section h4 {
+      color: #555;
+      font-size: 1rem;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin-left: 1.5rem; margin-bottom: 1rem; }
+    li { margin-bottom: 0.4rem; }
+
+    .highlight-box {
+      background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+      border-left: 4px solid #2196f3;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+      border-radius: 4px;
+    }
+    .highlight-box h4 { color: #1565c0; margin-top: 0; margin-bottom: 0.5rem; }
+
+    .success-box {
+      background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+      border-left: 4px solid #4caf50;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+      border-radius: 4px;
+    }
+    .success-box h4 { color: #2e7d32; margin-top: 0; margin-bottom: 0.5rem; }
+
+    .warning-box {
+      background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+      border-left: 4px solid #ff9800;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+      border-radius: 4px;
+    }
+    .warning-box h4 { color: #e65100; margin-top: 0; margin-bottom: 0.5rem; }
+
+    .tip-box {
+      background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+      border-left: 4px solid #9c27b0;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+      border-radius: 4px;
+    }
+    .tip-box h4 { color: #7b1fa2; margin-top: 0; margin-bottom: 0.5rem; }
+
+    .script-box {
+      background: #f5f5f5;
+      border: 1px solid #ddd;
+      border-left: 4px solid #607d8b;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+      border-radius: 4px;
+    }
+    .script-box .label {
+      display: inline-block;
+      background: #607d8b;
+      color: white;
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+      font-size: 0.75rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+    .script-box p { font-style: italic; margin-bottom: 0; }
+
+    .teacher-note {
+      background: linear-gradient(135deg, #fffde7 0%, #fff9c4 100%);
+      border-left: 4px solid #fbc02d;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+      border-radius: 4px;
+    }
+    .teacher-note h4 { color: #f57f17; margin-top: 0; margin-bottom: 0.5rem; }
+
+    .timeline { margin: 1.5rem 0; }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid #eee;
+    }
+    .timeline-item:last-child { border-bottom: none; }
+    .timeline-time { font-weight: bold; color: #667eea; font-size: 0.9rem; }
+    .timeline-content h4 { margin-top: 0; color: #333; }
+
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    table th {
+      background: #667eea;
+      color: white;
+      padding: 0.75rem;
+      text-align: left;
+      font-weight: 600;
+    }
+    table td {
+      padding: 0.75rem;
+      border-bottom: 1px solid #ddd;
+      vertical-align: top;
+    }
+    table tr:hover { background: #f5f5f5; }
+
+    .rubric-table td:first-child {
+      font-weight: bold;
+      color: #667eea;
+      width: 80px;
+      text-align: center;
+    }
+
+    .print-button {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+      z-index: 1000;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .print-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(102, 126, 234, 0.5);
+    }
+
+    @media print {
+      .container { height: auto; overflow: visible; box-shadow: none; }
+      .header { position: relative; }
+      .nav-buttons, .print-button { display: none; }
+      .section { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Teacher's Guide: Raisins & Osmosis</h1>
+      <div class="subtitle">Chapter 4 | Phenomenon Lab | Topic: Membranes, Diffusion & Osmosis</div>
+      <span class="badge">20–30 Minutes</span>
+      <div class="nav-buttons">
+        <a href="#overview">Overview</a>
+        <a href="#objectives">Objectives</a>
+        <a href="#materials">Materials</a>
+        <a href="#preparation">Preparation</a>
+        <a href="#lesson-flow">Lesson Flow</a>
+        <a href="#facilitation">Facilitation</a>
+        <a href="#assessment">Assessment</a>
+        <a href="#differentiation">Differentiation</a>
+        <a href="#challenges">Challenges</a>
+      </div>
+    </div>
+
+    <button class="print-button" onclick="window.print()">Print Guide</button>
+
+    <div class="content">
+
+      <!-- OVERVIEW -->
+      <section id="overview" class="section">
+        <h2>Overview</h2>
+
+        <div class="highlight-box">
+          <h4>The Big Idea</h4>
+          <p>
+            Students observe a real, visible change: raisins swell in plain water but may shrink in salt water.
+            They build and revise a particle model to explain <strong>net water movement</strong> using <strong>osmosis</strong>,
+            <strong>solute concentration</strong>, and a <strong>concentration gradient</strong>.
+          </p>
+        </div>
+
+        <h3>Phenomenon Question</h3>
+        <p><strong>Why do raisins swell in water but shrink in salt water?</strong></p>
+
+        <h3>What Students Do (in the Notebook)</h3>
+        <ul>
+          <li>Notice/Wonder</li>
+          <li>Follow a short procedure and record observations</li>
+          <li>Collect qualitative (and optional quantitative) data</li>
+          <li>Create an initial particle model and then revise it after a short “key idea” card</li>
+          <li>Complete a short field journal explanation + 3 quick check questions</li>
+        </ul>
+
+        <div class="success-box">
+          <h4>Success Indicators</h4>
+          <ul>
+            <li>Students describe change over time with specific evidence (size/texture).</li>
+            <li>Models include water + solute particles and arrows showing net movement.</li>
+            <li>Students use the terms correctly in writing: osmosis, solute, concentration gradient.</li>
+          </ul>
+        </div>
+
+        <div class="teacher-note">
+          <h4>Why this works as phenomena-based learning</h4>
+          <p>
+            Students start with an observable effect and feel a need to explain it.
+            Vocabulary is introduced as a tool for explaining the phenomenon—not as the starting point.
+          </p>
+        </div>
+      </section>
+
+      <!-- OBJECTIVES -->
+      <section id="objectives" class="section">
+        <h2>Objectives</h2>
+
+        <h3>Content Objectives</h3>
+        <p>Students will understand:</p>
+        <ul>
+          <li>How water moves across a selectively permeable membrane (osmosis).</li>
+          <li>How differences in solute concentration relate to net water movement.</li>
+          <li>That a concentration gradient describes a difference in concentration across space.</li>
+        </ul>
+
+        <h3>Skills Objectives</h3>
+        <p>Students will be able to:</p>
+        <ul>
+          <li>Record observations over time and compare conditions.</li>
+          <li>Create and revise a particle model based on evidence.</li>
+          <li>Explain a phenomenon using a claim supported by evidence and reasoning (mini-CER).</li>
+        </ul>
+
+        <h3>SEP Alignment</h3>
+        <ul>
+          <li><strong>SEP1:</strong> Asking questions and defining problems (Notice/Wonder + driving question).</li>
+          <li><strong>SEP2:</strong> Developing and using models (initial + revised particle model).</li>
+          <li><strong>SEP4:</strong> Analyzing and interpreting data (comparing two conditions across time).</li>
+        </ul>
+      </section>
+
+      <!-- MATERIALS -->
+      <section id="materials" class="section">
+        <h2>Materials</h2>
+
+        <h3>Required (per group)</h3>
+        <ul>
+          <li>2 clear cups</li>
+          <li>Water</li>
+          <li>Salt (or sugar)</li>
+          <li>Raisins (3 per cup)</li>
+          <li>Timer</li>
+        </ul>
+
+        <h3>Optional</h3>
+        <ul>
+          <li>Ruler (quick “width” estimate) or balance (mass)</li>
+          <li>Pre-soaked “demo set” (one in water, one in salt water) to speed up the phenomenon reveal</li>
+          <li>Gummy bears as an alternative to raisins</li>
+        </ul>
+
+        <div class="tip-box">
+          <h4>Simple recipe</h4>
+          <p><strong>Salt water:</strong> 1 tablespoon salt mixed into 1 cup water. Stir.</p>
+        </div>
+      </section>
+
+      <!-- PREPARATION -->
+      <section id="preparation" class="section">
+        <h2>Preparation</h2>
+
+        <h3>Before Class</h3>
+        <ul>
+          <li>Decide whether students use raisins or gummy bears (either works).</li>
+          <li>Prepare cups/materials at stations or as a quick teacher demo.</li>
+          <li>Optional: set up a “pre-soaked” pair (15–30 minutes early) to guarantee visible contrast.</li>
+          <li>Confirm students can access the Notebook lesson and the draw/table cards are enabled.</li>
+        </ul>
+
+        <div class="warning-box">
+          <h4>Timing Note</h4>
+          <p>
+            Changes can be subtle at 10 minutes depending on raisin type and salt concentration.
+            If you need guaranteed results in a short window, use the pre-soaked demo AND still have students run their own cups.
+          </p>
+        </div>
+      </section>
+
+      <!-- LESSON FLOW -->
+      <section id="lesson-flow" class="section">
+        <h2>Lesson Flow</h2>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-time">0:00–0:04</div>
+            <div class="timeline-content">
+              <h4>Launch the phenomenon</h4>
+              <ul>
+                <li>Show cups (or images): raisins in water vs. salt water.</li>
+                <li>Do NOT use “osmosis” yet.</li>
+                <li>Students complete Notice/Wonder card.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-time">0:04–0:06</div>
+            <div class="timeline-content">
+              <h4>Set up the investigation</h4>
+              <ul>
+                <li>Students label cups and start timers.</li>
+                <li>Quick reminder: record 0-min observations carefully.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-time">0:06–0:16</div>
+            <div class="timeline-content">
+              <h4>Observe + record</h4>
+              <ul>
+                <li>Students record at 0 min and 10 min in the table card.</li>
+                <li>Circulate and press for specific evidence: size, wrinkles, firmness, texture.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-time">0:16–0:21</div>
+            <div class="timeline-content">
+              <h4>Initial model</h4>
+              <ul>
+                <li>Students draw a particle model (water + solute + membrane + arrows).</li>
+                <li>Emphasize that models can be revised.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-time">0:21–0:26</div>
+            <div class="timeline-content">
+              <h4>Introduce key terms + revise model</h4>
+              <ul>
+                <li>Students read the “Key Idea” card (osmosis, solute, concentration gradient).</li>
+                <li>Students revise model in a second draw card (different color if possible).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-time">0:26–0:30</div>
+            <div class="timeline-content">
+              <h4>Sensemaking + checks</h4>
+              <ul>
+                <li>Students complete field journal explanation (mini-CER).</li>
+                <li>Students answer 3 multiple-choice checks.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="teacher-note">
+          <h4>Where your platform shines</h4>
+          <p>
+            The draw cards let students show mechanism (particles + arrows), and the “revise” step makes learning visible.
+            That’s a strong phenomena routine worth repeating across chapters.
+          </p>
+        </div>
+      </section>
+
+      <!-- FACILITATION -->
+      <section id="facilitation" class="section">
+        <h2>Facilitation Guide</h2>
+
+        <h3>Teacher Talk (optional scripts)</h3>
+        <div class="script-box">
+          <div class="label">SAY</div>
+          <p>
+            “Today you’re not memorizing a definition first. You’re going to observe something real and then build a model that explains it.
+            Your model should show what’s moving and why.”
+          </p>
+        </div>
+
+        <div class="script-box">
+          <div class="label">SAY</div>
+          <p>
+            “When you write ‘salt pulls water out,’ I’m going to ask: what does ‘pull’ mean at the particle level?
+            Show it with particles and arrows.”
+          </p>
+        </div>
+
+        <h3>Questions to ask while circulating</h3>
+        <ul>
+          <li>“What evidence do you have that it changed?”</li>
+          <li>“Where is solute concentration higher—inside or outside the raisin?”</li>
+          <li>“Which direction is net water movement? Show me with arrows.”</li>
+          <li>“What is your membrane allowing through more easily?”</li>
+          <li>“What would you predict in sugar water? Why?”</li>
+        </ul>
+
+        <h3>Target student idea (what you want to hear)</h3>
+        <div class="highlight-box">
+          <h4>Desired explanation</h4>
+          <p>
+            Water moves by osmosis from lower solute concentration to higher solute concentration across a membrane.
+            In plain water, net water movement is into the raisin. In salt water, net water movement is out of the raisin.
+          </p>
+        </div>
+      </section>
+
+      <!-- ASSESSMENT -->
+      <section id="assessment" class="section">
+        <h2>Assessment</h2>
+
+        <h3>Formative (during the activity)</h3>
+        <ul>
+          <li>Observation table entries are specific and comparative (not vague).</li>
+          <li>Initial model includes particles + membrane + arrows (even if imperfect).</li>
+          <li>Revised model uses key terms appropriately and changes based on evidence/idea card.</li>
+        </ul>
+
+        <h3>Student products (in PocketLab)</h3>
+        <table>
+          <tr>
+            <th>Product</th>
+            <th>What to look for</th>
+          </tr>
+          <tr>
+            <td>Observation Table</td>
+            <td>Clear differences between Cup A and Cup B over time.</td>
+          </tr>
+          <tr>
+            <td>Draw: Initial Model</td>
+            <td>Water + solute + membrane present; arrows show a hypothesis.</td>
+          </tr>
+          <tr>
+            <td>Draw: Revised Model</td>
+            <td>Arrows show correct net movement; labels include osmosis/solute/gradient.</td>
+          </tr>
+          <tr>
+            <td>Field Journal (mini-CER)</td>
+            <td>Claim is correct, evidence referenced, reasoning uses the three key terms.</td>
+          </tr>
+          <tr>
+            <td>3 Multiple Choice</td>
+            <td>Quick check for vocabulary + mechanism alignment.</td>
+          </tr>
+        </table>
+
+        <h3>Quick rubric (for field journal)</h3>
+        <table class="rubric-table">
+          <tr>
+            <th>Points</th>
+            <th>Criteria</th>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Correct cup identified; uses all three terms accurately; includes evidence and mechanistic reasoning.</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Correct cup identified; uses most terms correctly; reasoning mostly mechanistic.</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Partially correct; terms used vaguely; weak mechanism or missing evidence.</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>Incorrect cup and/or no mechanism; minimal response.</td>
+          </tr>
+        </table>
+      </section>
+
+      <!-- DIFFERENTIATION -->
+      <section id="differentiation" class="section">
+        <h2>Differentiation</h2>
+
+        <h3>Support Strategies</h3>
+        <ul>
+          <li>Provide a model “legend” mini-card: water = dots, solute = squares, membrane = line.</li>
+          <li>Sentence starter for journal: “Water moved from ____ (lower/higher solute) to ____ because…”</li>
+          <li>Use teacher demo cups for students who struggle with setup so they can still analyze evidence.</li>
+        </ul>
+
+        <h3>Extensions</h3>
+        <ul>
+          <li>Test a third condition: sugar water vs. salt water vs. plain water.</li>
+          <li>Connect to real-world: why road salt can damage plants; why IV fluids must be isotonic.</li>
+          <li>Quant extension: measure mass change and graph results (if time/resources).</li>
+        </ul>
+
+        <h3>ELL Supports</h3>
+        <ul>
+          <li>Word bank: osmosis, solute, concentration, gradient, membrane, net movement.</li>
+          <li>Allow labeled diagrams as primary explanation with shorter writing requirement.</li>
+        </ul>
+      </section>
+
+      <!-- CHALLENGES -->
+      <section id="challenges" class="section">
+        <h2>Anticipated Challenges</h2>
+
+        <h3>Challenge: Students say “salt pulls water out” (teleology / vague force)</h3>
+        <div class="tip-box">
+          <h4>Response</h4>
+          <p>
+            Ask, “Show ‘pull’ using particles and arrows. Where is solute higher? Where is water higher?”
+            Press until they describe movement across a membrane.
+          </p>
+        </div>
+
+        <h3>Challenge: Not enough visible change in time</h3>
+        <div class="tip-box">
+          <h4>Response</h4>
+          <p>
+            Use the pre-soaked demo pair to anchor sensemaking. Students can still collect data from their cups,
+            but discuss the clearer demo evidence as the class reference point.
+          </p>
+        </div>
+
+        <h3>Challenge: Students think salt is moving into the raisin</h3>
+        <div class="tip-box">
+          <h4>Response</h4>
+          <p>
+            Ask: “What evidence do we have that solute entered? What if the membrane is more permeable to water than solute?”
+            Keep focus on explaining the observed size change with net water movement.
+          </p>
+        </div>
+
+        <h3>Challenge: Students confuse diffusion vs. osmosis</h3>
+        <div class="tip-box">
+          <h4>Response</h4>
+          <p>
+            Clarify: diffusion is movement of particles in general; osmosis is specifically water moving across a membrane.
+            Have them underline the word “water” in their explanation.
+          </p>
+        </div>
+      </section>
+
+      <!-- POST-LESSON -->
+      <section class="section">
+        <h2>Post-Lesson Notes</h2>
+
+        <h3>Teacher Reflection Questions</h3>
+        <ul>
+          <li>Did students’ revised models improve in mechanism (arrows + labels)?</li>
+          <li>Did students use “concentration gradient” as a difference between two places?</li>
+          <li>Was timing sufficient for noticeable changes? If not, adjust concentration or use pre-soak.</li>
+          <li>What student language or misconceptions should be added to the next version of the guide?</li>
+        </ul>
+
+        <h3>Connection to Next Lesson</h3>
+        <p>
+          This phenomenon sets up deeper work on membrane transport (diffusion, osmosis, and active transport)
+          and supports later connections to homeostasis and body systems.
+        </p>
+
+        <div class="highlight-box">
+          <h4>Looking Ahead</h4>
+          <p>
+            Reuse the “Observe → Model → Add Idea → Revise Model → Explain” routine as your standard phenomena structure
+            across chapters. Students will start to expect and internalize the sensemaking cycle.
+          </p>
+        </div>
+      </section>
+
+    </div><!-- End content -->
+  </div><!-- End container -->
+</body>
+</html>
